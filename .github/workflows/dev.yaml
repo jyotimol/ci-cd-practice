@@ -1,0 +1,17 @@
+name: Dev Pipeline
+on: 
+  workflow_dispatch:
+concurrency: 
+  group: dev
+  cancel-in-progress: false
+jobs:
+  dev-development:
+    runs-on: [self-hosted,dev]
+
+    steps:
+      - name: Test Dev Runner
+        run: |
+
+            echo "dev pipeline started"
+            Start-Sleep -Seconds 60
+            echo "Dev pipeline completed"
